@@ -19,34 +19,29 @@ jobs:
       - name: Extract original project
         run: unzip -q SQuranTwi-cloud-build-ready.zip -d source
 
-      - name: Install upgraded SQuranTwi files
+            - name: Install upgraded SQuranTwi files
         run: |
+          unzip -q files-to-upload.zip -d upgraded
+
           APP="source/app"
           JAVA="$APP/src/main/java/com/example"
+          UPGRADE="upgraded/files-to-upload"
 
-          cp build.gradle.kts "$APP/build.gradle.kts"
+          cp "$UPGRADE/build.gradle.kts" "$APP/build.gradle.kts"
 
-          rm -f "$JAVA/data/local/Qurandatabase.kt"
-          rm -f "$JAVA/data/seed/AudioCatalogloader.kt"
-          rm -f "$JAVA/data/repository/QuranRespository.kt"
+          cp "$UPGRADE/Entities.kt" "$JAVA/data/local/Entities.kt"
+          cp "$UPGRADE/QuranDatabase.kt" "$JAVA/data/local/QuranDatabase.kt"
+          cp "$UPGRADE/Daos.kt" "$JAVA/data/local/Daos.kt"
+          cp "$UPGRADE/AudioCatalogLoader.kt" "$JAVA/data/seed/AudioCatalogLoader.kt"
+          cp "$UPGRADE/QuranRepository.kt" "$JAVA/data/repository/QuranRepository.kt"
 
-          cp Entities.kt "$JAVA/data/local/Entities.kt"
-          cp QuranDatabase.kt "$JAVA/data/local/QuranDatabase.kt"
-          cp Daos.kt "$JAVA/data/local/Daos.kt"
-          cp AudioCatalogLoader.kt "$JAVA/data/seed/AudioCatalogLoader.kt"
-          cp QuranRepository.kt "$JAVA/data/repository/QuranRepository.kt"
+          cp "$UPGRADE/AudioPlayerManager.kt" "$JAVA/player/AudioPlayerManager.kt"
+          cp "$UPGRADE/SQuranViewModel.kt" "$JAVA/ui/SQuranViewModel.kt"
 
-          cp AudioPlayerManager.kt "$JAVA/player/AudioPlayerManager.kt"
-          cp SQuranViewModel.kt "$JAVA/ui/SQuranViewModel.kt"
+          cp "$UPGRADE/SurahDetailScreen.kt" "$JAVA/ui/screens/SurahDetailScreen.kt"
+          cp "$UPGRADE/AudioLibrariesScreen.kt" "$JAVA/ui/screens/AudioLibrariesScreen.kt"
 
-          rm -f "$JAVA/ui/Screens/SurahDetailScreen.kt"
-          rm -f "$JAVA/ui/Screens/AudioLibrariesScreen.kt"
-          mkdir -p "$JAVA/ui/screens"
-
-          cp SurahDetailScreen.kt "$JAVA/ui/screens/SurahDetailScreen.kt"
-          cp AudioLibrariesScreen.kt "$JAVA/ui/screens/AudioLibrariesScreen.kt"
-
-          cp AudioDownloadWorker.kt "$JAVA/worker/AudioDownloadWorker.kt"
+          cp "$UPGRADE/AudioDownloadWorker.kt" "$JAVA/worker/AudioDownloadWorker.kt"
 
       - name: Set up Java
         uses: actions/setup-java@v4
