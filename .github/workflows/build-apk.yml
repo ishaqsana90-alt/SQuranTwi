@@ -1,9 +1,12 @@
+
 name: Build SQuranTwi APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
 
 jobs:
   build:
@@ -19,13 +22,27 @@ jobs:
       - name: Extract original project
         run: unzip -q SQuranTwi-cloud-build-ready.zip -d source
 
-            - name: Install upgraded SQuranTwi files
+      - name: Install upgraded SQuranTwi files
         run: |
           unzip -q files-to-upload.zip -d upgraded
 
           APP="source/app"
           JAVA="$APP/src/main/java/com/example"
           UPGRADE="upgraded/files-to-upload"
+
+          rm -f "$JAVA/data/local/Qurandatabase.kt"
+          rm -f "$JAVA/data/seed/AudioCatalogloader.kt"
+          rm -f "$JAVA/data/repository/QuranRespository.kt"
+          rm -f "$JAVA/ui/Screens/SurahDetailScreen.kt"
+          rm -f "$JAVA/ui/Screens/AudioLibrariesScreen.kt"
+
+          mkdir -p "$JAVA/data/local"
+          mkdir -p "$JAVA/data/seed"
+          mkdir -p "$JAVA/data/repository"
+          mkdir -p "$JAVA/player"
+          mkdir -p "$JAVA/ui"
+          mkdir -p "$JAVA/ui/screens"
+          mkdir -p "$JAVA/worker"
 
           cp "$UPGRADE/build.gradle.kts" "$APP/build.gradle.kts"
 
@@ -79,7 +96,8 @@ jobs:
             -storepass android \
             -alias androiddebugkey \
             -keypass android \
-            -keyalg RSA -keysize 2048 \
+            -keyalg RSA \
+            -keysize 2048 \
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
