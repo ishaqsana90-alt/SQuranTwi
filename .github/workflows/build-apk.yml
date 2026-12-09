@@ -31,7 +31,7 @@ jobs:
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0"
 
       - name: Extract upgraded project
-        run: unzip -q SQuranTwi-upgraded-project.zip -d source
+        run: unzip -q 'SQuranTwi-upgraded-project(2).zip' -d source
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
