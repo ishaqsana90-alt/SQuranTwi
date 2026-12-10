@@ -31,7 +31,7 @@ jobs:
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0"
 
       - name: Extract SQuranTwi project
-        run: unzip -q 'SQuranTwi-Visual-Upgrade-Splash-Updated (1).zip' -d source
+        run: unzip -q 'SQuranTwi-Visual-Upgrade-Splash-FIXED.zip' -d source
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
