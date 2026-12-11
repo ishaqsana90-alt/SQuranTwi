@@ -31,7 +31,7 @@ jobs:
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0"
 
       - name: Extract SQuranTwi project
-        run: unzip -q 'SQuranTwi-Auto-Background-Upgrade.zip' -d source -d source
+        run: unzip -q 'SQuranTwi-Auto-Background-Upgrade.zip' -d source
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
